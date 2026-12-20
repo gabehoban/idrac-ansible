@@ -1,0 +1,6 @@
+all:
+  vars:
+    ansible_user: root
+    ansible_ssh_common_args: -o LogLevel=ERROR
+  # Inventory names are the iDRAC DNS names, e.g. idrac-abc1234: {ansible_host: 10.0.0.10}
+  hosts: {}

@@ -1,0 +1,37 @@
+# SNMPv3 authenticates as local iDRAC user slot 3 (slot 1 is reserved, slot 2 is root).
+# A user needs a name and password before it can be enabled.
+- name: Set SNMPv3 user password
+  racadm:
+    settings:
+      iDRAC.Users.3.UserName: "{{ snmp_user_name }}"
+      iDRAC.Users.3.Password: "{{ snmp_user_password }}"
+  no_log: true
+  tags: [never, secrets]
+
+# iDRAC9 documents iDRAC.SNMP.Alert and the Users.SNMPv3* names as deprecated but racadm still accepts them.
+- name: Configure SNMPv3 agent and traps
+  racadm:
+    settings:
+      iDRAC.Users.3.UserName: "{{ snmp_user_name }}"
+      iDRAC.Users.3.Enable: Enabled
+      iDRAC.Users.3.Privilege: "{{ '0x%x' | format(snmp_user_privilege) }}"
+      iDRAC.Users.3.SNMPv3Enable: Enabled
+      iDRAC.Users.3.SNMPv3AuthenticationType: SHA
+      iDRAC.Users.3.SNMPv3PrivacyType: AES
+      iDRAC.SNMP.AgentEnable: "{{ snmp_agent_enabled | ternary('Enabled', 'Disabled') }}"
+      iDRAC.SNMP.SNMPProtocol: SNMPv3
+      iDRAC.SNMP.DiscoveryPort: "{{ snmp_agent_port }}"
+      iDRAC.SNMP.AlertPort: "{{ snmp_trap_port }}"
+      iDRAC.SNMP.TrapFormat: SNMPv3
+      iDRAC.SNMP.Alert.1.DestAddr: "{{ snmp_trap_destinations[0] | default('0.0.0.0') }}"
+      iDRAC.SNMP.Alert.1.Enable: "{{ (snmp_trap_destinations | length > 0) | ternary('Enabled', 'Disabled') }}"
+      iDRAC.SNMP.Alert.1.SNMPv3Username: "{{ snmp_user_name }}"
+      iDRAC.SNMP.Alert.2.DestAddr: "{{ snmp_trap_destinations[1] | default('0.0.0.0') }}"
+      iDRAC.SNMP.Alert.2.Enable: "{{ (snmp_trap_destinations | length > 1) | ternary('Enabled', 'Disabled') }}"
+      iDRAC.SNMP.Alert.2.SNMPv3Username: "{{ snmp_user_name }}"
+      iDRAC.SNMP.Alert.3.DestAddr: "{{ snmp_trap_destinations[2] | default('0.0.0.0') }}"
+      iDRAC.SNMP.Alert.3.Enable: "{{ (snmp_trap_destinations | length > 2) | ternary('Enabled', 'Disabled') }}"
+      iDRAC.SNMP.Alert.3.SNMPv3Username: "{{ snmp_user_name }}"
+      iDRAC.SNMP.Alert.4.DestAddr: "{{ snmp_trap_destinations[3] | default('0.0.0.0') }}"
+      iDRAC.SNMP.Alert.4.Enable: "{{ (snmp_trap_destinations | length > 3) | ternary('Enabled', 'Disabled') }}"
+      iDRAC.SNMP.Alert.4.SNMPv3Username: "{{ snmp_user_name }}"

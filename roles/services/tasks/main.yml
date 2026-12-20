@@ -1,0 +1,18 @@
+# SSH stays enabled on port 22, because this playbook connects over it.
+- name: Configure services
+  racadm:
+    settings:
+      iDRAC.WebServer.Enable: "{{ services_web_enabled | ternary('Enabled', 'Disabled') }}"
+      iDRAC.WebServer.HttpPort: "{{ services_http_port }}"
+      iDRAC.WebServer.HttpsPort: "{{ services_https_port }}"
+      iDRAC.WebServer.HttpsRedirection: "{{ services_https_redirect | ternary('Enabled', 'Disabled') }}"
+      iDRAC.WebServer.TLSProtocol: "{{ services_tls_protocol }}"
+      iDRAC.SSH.Enable: Enabled
+      iDRAC.SSH.Port: 22
+      iDRAC.Telnet.Enable: "{{ services_telnet_enabled | ternary('Enabled', 'Disabled') }}"
+      iDRAC.Telnet.Port: "{{ services_telnet_port }}"
+      iDRAC.Racadm.Enable: "{{ services_remote_racadm_enabled | ternary('Enabled', 'Disabled') }}"
+      iDRAC.IPMILan.Enable: "{{ services_ipmi_lan_enabled | ternary('Enabled', 'Disabled') }}"
+      iDRAC.IPMILan.PrivLimit: "{{ services_ipmi_lan_privilege }}"
+      iDRAC.VNCServer.Enable: "{{ services_vnc_enabled | ternary('Enabled', 'Disabled') }}"
+      iDRAC.Redfish.Enable: "{{ services_redfish_enabled | ternary('Enabled', 'Disabled') }}"

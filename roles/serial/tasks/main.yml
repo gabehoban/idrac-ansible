@@ -1,0 +1,13 @@
+- name: Configure serial console and Serial Over LAN
+  racadm:
+    settings:
+      iDRAC.Serial.Enable: "{{ serial_enabled | ternary('Enabled', 'Disabled') }}"
+      iDRAC.Serial.BaudRate: "{{ serial_baud_rate }}"
+      iDRAC.Serial.NoAuth: "{{ serial_login_required | ternary('Disabled', 'Enabled') }}"
+      iDRAC.Serial.HistorySize: "{{ serial_history_size }}"
+      iDRAC.SerialRedirection.Enable: "{{ serial_com2_redirect | ternary('Enabled', 'Disabled') }}"
+      iDRAC.IPMISOL.Enable: "{{ serial_sol_enabled | ternary('Enabled', 'Disabled') }}"
+      iDRAC.IPMISOL.BaudRate: "{{ serial_sol_baud_rate }}"
+      iDRAC.IPMISOL.MinPrivilege: "{{ serial_sol_min_privilege }}"
+      iDRAC.IPMISOL.AccumulateInterval: "{{ serial_sol_accumulate_interval }}"
+      iDRAC.IPMISOL.SendThreshold: "{{ serial_sol_send_threshold }}"

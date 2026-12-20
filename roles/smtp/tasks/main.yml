@@ -1,0 +1,28 @@
+- name: Configure SMTP and email alerts
+  vars:
+    alerts: "{{ smtp_alert_addresses + [''] * (4 - smtp_alert_addresses | length) }}"
+  racadm:
+    settings:
+      iDRAC.RemoteHosts.SMTPServerIPAddress: "{{ smtp_server }}"
+      iDRAC.RemoteHosts.SMTPPort: "{{ smtp_port }}"
+      iDRAC.IPMILan.AlertEnable: "{{ smtp_alerts_enabled | ternary('Enabled', 'Disabled') }}"
+      iDRAC.EmailAlert.1.Address: "{{ alerts[0] }}"
+      iDRAC.EmailAlert.1.Enable: "{{ (alerts[0] != '') | ternary('Enabled', 'Disabled') }}"
+      iDRAC.EmailAlert.2.Address: "{{ alerts[1] }}"
+      iDRAC.EmailAlert.2.Enable: "{{ (alerts[1] != '') | ternary('Enabled', 'Disabled') }}"
+      iDRAC.EmailAlert.3.Address: "{{ alerts[2] }}"
+      iDRAC.EmailAlert.3.Enable: "{{ (alerts[2] != '') | ternary('Enabled', 'Disabled') }}"
+      iDRAC.EmailAlert.4.Address: "{{ alerts[3] }}"
+      iDRAC.EmailAlert.4.Enable: "{{ (alerts[3] != '') | ternary('Enabled', 'Disabled') }}"
+    settings9:
+      iDRAC.RemoteHosts.SenderEmail: "{{ smtp_sender }}"
+      iDRAC.RemoteHosts.ConnectionEncryption: "{{ smtp_encryption }}"
+      iDRAC.RemoteHosts.SMTPAuthentication: "{{ (smtp_username != '') | ternary('Enabled', 'Disabled') }}"
+      iDRAC.RemoteHosts.SMTPUserName: "{{ smtp_username }}"
+
+- name: Set SMTP password
+  racadm:
+    settings9:
+      iDRAC.RemoteHosts.SMTPPassword: "{{ smtp_password }}"
+  no_log: true
+  tags: [never, secrets]

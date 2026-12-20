@@ -1,0 +1,14 @@
+- name: Configure iDRACs
+  hosts: all
+  gather_facts: false
+  roles:
+    - network
+    - ntp
+    - services
+    - timeouts
+    - console
+    - serial
+    - smtp
+    - snmp
+    - syslog
+    - ldap

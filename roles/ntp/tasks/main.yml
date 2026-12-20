@@ -1,0 +1,7 @@
+- name: Configure NTP
+  racadm:
+    settings:
+      iDRAC.NTPConfigGroup.NTPEnable: "{{ ntp_enabled | ternary('Enabled', 'Disabled') }}"
+      iDRAC.NTPConfigGroup.NTP1: "{{ ntp_servers[0] | default('') }}"
+      iDRAC.NTPConfigGroup.NTP2: "{{ ntp_servers[1] | default('') }}"
+      iDRAC.NTPConfigGroup.NTP3: "{{ ntp_servers[2] | default('') }}"

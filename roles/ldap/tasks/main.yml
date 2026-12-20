@@ -1,0 +1,33 @@
+# Unused role group slots are cleared so stale mappings grant nothing.
+- name: Configure LDAP
+  vars:
+    slots: "{{ ldap_role_groups + [{'dn': '', 'privilege': 0}] * (5 - ldap_role_groups | length) }}"
+  racadm:
+    settings:
+      iDRAC.LDAP.Enable: "{{ ldap_enabled | ternary('Enabled', 'Disabled') }}"
+      iDRAC.LDAP.Server: "{{ ldap_server }}"
+      iDRAC.LDAP.Port: "{{ ldap_port }}"
+      iDRAC.LDAP.BaseDN: "{{ ldap_base_dn }}"
+      iDRAC.LDAP.BindDN: "{{ ldap_bind_dn }}"
+      iDRAC.LDAP.UserAttribute: "{{ ldap_user_attribute }}"
+      iDRAC.LDAP.GroupAttribute: "{{ ldap_group_attribute }}"
+      iDRAC.LDAP.GroupAttributeIsDN: "{{ ldap_group_attribute_is_dn | ternary('Enabled', 'Disabled') }}"
+      iDRAC.LDAP.SearchFilter: "{{ ldap_search_filter }}"
+      iDRAC.LDAP.CertValidationEnable: "{{ ldap_cert_validation | ternary('Enabled', 'Disabled') }}"
+      iDRAC.LDAPRoleGroup.1.DN: "{{ slots[0].dn }}"
+      iDRAC.LDAPRoleGroup.1.Privilege: "{{ '0x%x' | format(slots[0].privilege) }}"
+      iDRAC.LDAPRoleGroup.2.DN: "{{ slots[1].dn }}"
+      iDRAC.LDAPRoleGroup.2.Privilege: "{{ '0x%x' | format(slots[1].privilege) }}"
+      iDRAC.LDAPRoleGroup.3.DN: "{{ slots[2].dn }}"
+      iDRAC.LDAPRoleGroup.3.Privilege: "{{ '0x%x' | format(slots[2].privilege) }}"
+      iDRAC.LDAPRoleGroup.4.DN: "{{ slots[3].dn }}"
+      iDRAC.LDAPRoleGroup.4.Privilege: "{{ '0x%x' | format(slots[3].privilege) }}"
+      iDRAC.LDAPRoleGroup.5.DN: "{{ slots[4].dn }}"
+      iDRAC.LDAPRoleGroup.5.Privilege: "{{ '0x%x' | format(slots[4].privilege) }}"
+
+- name: Set LDAP bind password
+  racadm:
+    settings:
+      iDRAC.LDAP.BindPassword: "{{ ldap_bind_password }}"
+  no_log: true
+  tags: [never, secrets]

@@ -1,0 +1,8 @@
+- name: Configure remote syslog
+  racadm:
+    settings:
+      iDRAC.SysLog.SysLogEnable: "{{ syslog_enabled | ternary('Enabled', 'Disabled') }}"
+      iDRAC.SysLog.Server1: "{{ syslog_servers[0] | default('') }}"
+      iDRAC.SysLog.Server2: "{{ syslog_servers[1] | default('') }}"
+      iDRAC.SysLog.Server3: "{{ syslog_servers[2] | default('') }}"
+      iDRAC.SysLog.Port: "{{ syslog_port }}"

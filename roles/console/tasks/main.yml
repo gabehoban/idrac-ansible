@@ -1,0 +1,14 @@
+- name: Configure virtual console and media
+  racadm:
+    settings:
+      iDRAC.VirtualConsole.Enable: "{{ console_enabled | ternary('Enabled', 'Disabled') }}"
+      iDRAC.VirtualConsole.Port: "{{ console_port }}"
+      iDRAC.VirtualConsole.EncryptEnable: "{{ console_encryption | ternary('Enabled', 'Disabled') }}"
+      iDRAC.VirtualConsole.PluginType: "{{ console_plugin_type }}"
+      iDRAC.VirtualConsole.LocalVideo: "{{ console_local_video | ternary('Enabled', 'Disabled') }}"
+      iDRAC.VirtualConsole.AccessPrivilege: "{{ console_access_privilege }}"
+      iDRAC.VirtualMedia.Enable: "{{ console_media_enabled | ternary('Enabled', 'Disabled') }}"
+      iDRAC.VirtualMedia.Attached: "{{ console_media_attach }}"
+      iDRAC.VirtualMedia.BootOnce: "{{ console_media_boot_once | ternary('Enabled', 'Disabled') }}"
+      iDRAC.VirtualMedia.EncryptEnable: "{{ console_media_encryption | ternary('Enabled', 'Disabled') }}"
+      iDRAC.VirtualMedia.FloppyEmulation: "{{ console_media_floppy_emulation | ternary('Enabled', 'Disabled') }}"

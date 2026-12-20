@@ -1,0 +1,118 @@
+# ---------------------------------------------------------------------------
+# Network
+# ---------------------------------------------------------------------------
+network_dns_register: false
+network_dns_domain_from_dhcp: false
+network_dns_servers_from_dhcp: false
+network_dns_servers:
+  - 10.32.40.254
+network_ipv6_enabled: false
+network_vlan_enabled: false
+
+# ---------------------------------------------------------------------------
+# NTP
+# ---------------------------------------------------------------------------
+ntp_enabled: true
+ntp_servers:
+  - 10.32.40.21
+  - 10.32.40.22
+
+# ---------------------------------------------------------------------------
+# Services
+# ---------------------------------------------------------------------------
+services_web_enabled: true
+services_http_port: 80
+services_https_port: 443
+services_https_redirect: true
+services_tls_protocol: TLS 1.2 Only
+services_telnet_enabled: false
+services_telnet_port: 23
+services_remote_racadm_enabled: false
+services_ipmi_lan_enabled: true
+services_ipmi_lan_privilege: Administrator
+services_vnc_enabled: false
+services_redfish_enabled: true
+
+# ---------------------------------------------------------------------------
+# Session timeouts
+# ---------------------------------------------------------------------------
+timeout_seconds: 600
+
+# ---------------------------------------------------------------------------
+# Virtual console and virtual media
+# ---------------------------------------------------------------------------
+console_enabled: true
+console_port: 5900
+console_encryption: true
+console_plugin_type: HTML5
+console_local_video: true
+console_access_privilege: Deny Access
+console_media_enabled: true
+console_media_attach: AutoAttach
+console_media_boot_once: false
+console_media_encryption: true
+console_media_floppy_emulation: false
+
+# ---------------------------------------------------------------------------
+# Serial console and Serial Over LAN
+# ---------------------------------------------------------------------------
+serial_enabled: true
+serial_baud_rate: 115200
+serial_login_required: true
+serial_history_size: 8192
+serial_com2_redirect: true
+serial_sol_enabled: true
+serial_sol_baud_rate: 115200
+serial_sol_min_privilege: Administrator
+serial_sol_accumulate_interval: 10
+serial_sol_send_threshold: 255
+
+# ---------------------------------------------------------------------------
+# SMTP and email alerts
+# ---------------------------------------------------------------------------
+smtp_server: 192.0.2.25
+smtp_port: 25
+smtp_sender: idrac@example.com
+smtp_encryption: STARTTLS
+smtp_username: ""
+smtp_alerts_enabled: true
+smtp_alert_addresses:
+  - idrac-alerts@example.com
+
+# ---------------------------------------------------------------------------
+# SNMPv3 agent and traps (SHA auth, AES privacy)
+# ---------------------------------------------------------------------------
+snmp_agent_enabled: true
+snmp_agent_port: 161
+snmp_trap_port: 162
+snmp_user_name: snmp
+snmp_user_privilege: 0x1
+snmp_trap_destinations:
+  - 192.0.2.162
+
+# ---------------------------------------------------------------------------
+# Remote syslog
+# ---------------------------------------------------------------------------
+syslog_enabled: true
+syslog_servers:
+  - 192.0.2.10
+syslog_port: 514
+
+# ---------------------------------------------------------------------------
+# LDAP
+# ---------------------------------------------------------------------------
+ldap_enabled: true
+ldap_server: ldap.example.com
+ldap_port: 636
+ldap_base_dn: dc=example,dc=com
+ldap_bind_dn: cn=idrac,ou=services,dc=example,dc=com
+ldap_user_attribute: uid
+ldap_group_attribute: member
+ldap_group_attribute_is_dn: true
+ldap_search_filter: ""
+ldap_cert_validation: true
+ldap_role_groups:
+  - dn: cn=idrac-admins,ou=groups,dc=example,dc=com
+    privilege: 0x1ff
+  - dn: cn=idrac-users,ou=groups,dc=example,dc=com
+    privilege: 0x1

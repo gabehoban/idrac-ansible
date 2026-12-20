@@ -1,0 +1,15 @@
+# The *FromDHCP settings come before the values they clear.
+# The LCD has no hostname option, so it shows the name as a user-defined string.
+- name: Configure network
+  racadm:
+    settings:
+      iDRAC.NIC.DNSRacName: "{{ inventory_hostname }}"
+      iDRAC.NIC.DNSRegister: "{{ network_dns_register | ternary('Enabled', 'Disabled') }}"
+      iDRAC.NIC.DNSDomainFromDHCP: "{{ network_dns_domain_from_dhcp | ternary('Enabled', 'Disabled') }}"
+      iDRAC.IPv4.DNSFromDHCP: "{{ network_dns_servers_from_dhcp | ternary('Enabled', 'Disabled') }}"
+      iDRAC.IPv4.DNS1: "{{ network_dns_servers[0] }}"
+      iDRAC.IPv4.DNS2: "{{ network_dns_servers[1] | default('0.0.0.0') }}"
+      iDRAC.IPv6.Enable: "{{ network_ipv6_enabled | ternary('Enabled', 'Disabled') }}"
+      iDRAC.NIC.VLanEnable: "{{ network_vlan_enabled | ternary('Enabled', 'Disabled') }}"
+      System.LCD.Configuration: User Defined
+      System.LCD.UserDefinedString: "{{ inventory_hostname }}"

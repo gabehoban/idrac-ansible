@@ -1,0 +1,13 @@
+- name: Configure session timeouts
+  racadm:
+    settings:
+      iDRAC.WebServer.Timeout: "{{ timeout_seconds }}"
+      iDRAC.SSH.Timeout: "{{ timeout_seconds }}"
+      iDRAC.Telnet.Timeout: "{{ timeout_seconds }}"
+      iDRAC.Racadm.Timeout: "{{ timeout_seconds }}"
+      iDRAC.Serial.IdleTimeout: "{{ timeout_seconds }}"
+      iDRAC.VirtualConsole.Timeout: "{{ timeout_seconds }}"
+      iDRAC.VNCServer.Timeout: "{{ timeout_seconds }}"
+    settings9:
+      # iDRAC9 ignores VirtualConsole.Timeout unless this is enabled.
+      iDRAC.VirtualConsole.TimeoutEnable: Enabled
